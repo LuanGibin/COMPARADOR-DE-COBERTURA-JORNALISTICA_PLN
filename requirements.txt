@@ -1,0 +1,9 @@
+feedparser==6.0.14
+langchain
+langchain-google-genai
+pandas
+nltk
+scikit-learn
+wordcloud
+matplotlib
+pydantic
