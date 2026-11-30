@@ -33,18 +33,16 @@ Como os dados vêm direto do RSS, **cada execução analisa as notícias do dia*
 | Fonte dos dados | RSS do [G1](https://g1.globo.com/rss/g1/) e da [BBC Brasil](https://feeds.bbci.co.uk/portuguese/rss.xml), lidos com [feedparser](https://feedparser.readthedocs.io/) 6.0.14 (sem chave de API) |
 | Outras bibliotecas | pandas, NLTK, scikit-learn, WordCloud, matplotlib, Pydantic |
 
-## Técnicas de PLN e onde foram vistas na disciplina
+## Técnicas de PLN
 
-| Etapa do notebook | Técnica | Recursos do LangChain | Aula de referência |
-|---|---|---|---|
-| 2 | Coleta e limpeza (regex) | — | Aulas 02 e 03 |
-| 4 | Tokenização, stopwords, nuvem de palavras | — | Aula 05 |
-| 5 | **Classificação de Textos** (editoria) | `ChatPromptTemplate`, `with_structured_output` (Pydantic + `Literal`), `batch` | Aula 15 (NB 29) |
-| 6 | **Reconhecimento de Entidades Nomeadas** | `with_structured_output` (Pydantic) | Aula 14 (NB 27) |
-| 7 | **Similaridade de Textos**: TF-IDF × embeddings × LLM | `GoogleGenerativeAIEmbeddings`, saída estruturada | Aulas 07 e 15 (NB 10, 31, 32) |
-| 8 | **Sumarização de Textos** (estratégia Stuff) | cadeia LCEL, `with_structured_output` | Aula 14 (NB 28) |
-| 9 | **Agente** comparador de enfoque + análise de tom | `@tool`, `create_agent`, `ToolStrategy`, busca semântica com embeddings | Aulas 16 e 17 (NB 33–36) |
-| 10 | Aplicações: clipping por editoria e perguntas livres sobre as notícias (RAG) | cadeia LCEL, embeddings | Aula 17 (NB 36, 38) |
+| Etapa | Técnica | Como foi feita |
+|---|---|---|
+| 5 | Classificação de textos | Cada notícia recebe uma editoria (Política, Economia, Esporte...) com saída estruturada |
+| 6 | Reconhecimento de entidades (NER) | Extração de pessoas, lugares e organizações citadas |
+| 7 | Similaridade de textos | TF-IDF e embeddings do Gemini encontram o mesmo fato nos dois veículos, e o LLM confirma |
+| 8 | Sumarização | Briefing do dia com os destaques por editoria |
+| 9 | Agente (extra) | Compara o enfoque e o tom de cada veículo sobre o mesmo fato |
+| 10 | Aplicações | Clipping por editoria e perguntas livres sobre as notícias (RAG) |
 
 ## Fluxo
 
