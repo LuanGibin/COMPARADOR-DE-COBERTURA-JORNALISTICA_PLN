@@ -1,6 +1,3 @@
-# Material das aulas do professor (não faz parte do projeto)
-2026.Q3-PLN-main/
-
 # Cache das respostas do LLM gerado pelo notebook
 cache_*.json
 
